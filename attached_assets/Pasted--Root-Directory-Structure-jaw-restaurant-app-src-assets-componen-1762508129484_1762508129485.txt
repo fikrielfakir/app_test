@@ -1,0 +1,540 @@
+## Root Directory Structure
+
+```
+jaw-restaurant-app/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── screens/
+│   ├── navigation/
+│   ├── services/
+│   ├── hooks/
+│   ├── utils/
+│   ├── constants/
+│   ├── types/
+│   ├── contexts/
+│   ├── config/
+│   └── App.tsx
+├── supabase/
+├── tests/
+├── docs/
+├── .env
+├── .env.example
+├── package.json
+└── tsconfig.json
+```
+
+---
+
+## Detailed Folder Structure
+
+### 1. `/src/assets/`
+Static resources like images, fonts, and icons
+```
+assets/
+├── images/
+│   ├── logo/
+│   │   ├── logo-light.png
+│   │   └── logo-dark.png
+│   ├── onboarding/
+│   │   ├── onboarding-1.png
+│   │   ├── onboarding-2.png
+│   │   ├── onboarding-3.png
+│   │   └── onboarding-4.png
+│   ├── placeholders/
+│   │   ├── restaurant-placeholder.png
+│   │   ├── user-avatar-placeholder.png
+│   │   └── food-placeholder.png
+│   └── icons/
+├── fonts/
+│   ├── Inter-Regular.ttf
+│   ├── Inter-Bold.ttf
+│   └── Inter-SemiBold.ttf
+└── animations/
+    ├── loading.json
+    └── success.json
+```
+
+---
+
+### 2. `/src/components/`
+Reusable UI components
+```
+components/
+├── common/
+│   ├── Button.tsx
+│   ├── Input.tsx
+│   ├── Card.tsx
+│   ├── LoadingSpinner.tsx
+│   ├── ErrorBoundary.tsx
+│   ├── EmptyState.tsx
+│   ├── Avatar.tsx
+│   ├── Badge.tsx
+│   ├── Chip.tsx
+│   ├── Divider.tsx
+│   └── Modal.tsx
+├── forms/
+│   ├── FormInput.tsx
+│   ├── FormSelect.tsx
+│   ├── FormTextArea.tsx
+│   ├── FormDatePicker.tsx
+│   ├── FormTimePicker.tsx
+│   └── FormCheckbox.tsx
+├── restaurant/
+│   ├── RestaurantCard.tsx
+│   ├── RestaurantList.tsx
+│   ├── RestaurantGrid.tsx
+│   ├── RestaurantHeader.tsx
+│   ├── RestaurantGallery.tsx
+│   ├── RestaurantInfo.tsx
+│   ├── RestaurantMap.tsx
+│   └── MenuItemCard.tsx
+├── booking/
+│   ├── BookingCard.tsx
+│   ├── BookingList.tsx
+│   ├── DateSelector.tsx
+│   ├── TimeSelector.tsx
+│   ├── GuestSelector.tsx
+│   └── BookingConfirmation.tsx
+├── review/
+│   ├── ReviewCard.tsx
+│   ├── ReviewList.tsx
+│   ├── ReviewForm.tsx
+│   ├── RatingStars.tsx
+│   └── ReviewImages.tsx
+├── story/
+│   ├── StoryCircle.tsx
+│   ├── StoryViewer.tsx
+│   ├── StoryProgress.tsx
+│   └── StoryList.tsx
+├── navigation/
+│   ├── TabBar.tsx
+│   ├── Header.tsx
+│   ├── BackButton.tsx
+│   └── SearchBar.tsx
+└── layout/
+    ├── Container.tsx
+    ├── Section.tsx
+    ├── SafeAreaView.tsx
+    └── KeyboardAvoidingView.tsx
+```
+
+---
+
+### 3. `/src/screens/`
+All app screens organized by feature
+```
+screens/
+├── auth/
+│   ├── SplashScreen.tsx
+│   ├── OnboardingScreen.tsx
+│   ├── WelcomeScreen.tsx
+│   ├── SignInScreen.tsx
+│   ├── SignUpScreen.tsx
+│   ├── ForgotPasswordScreen.tsx
+│   ├── ResetPasswordScreen.tsx
+│   └── VerifyEmailScreen.tsx
+├── home/
+│   ├── HomeScreen.tsx
+│   ├── CategoryScreen.tsx
+│   └── SearchResultsScreen.tsx
+├── restaurant/
+│   ├── RestaurantDetailScreen.tsx
+│   ├── RestaurantMenuScreen.tsx
+│   ├── RestaurantReviewsScreen.tsx
+│   ├── RestaurantGalleryScreen.tsx
+│   └── RestaurantMapScreen.tsx
+├── booking/
+│   ├── BookingScreen.tsx
+│   ├── BookingListScreen.tsx
+│   ├── BookingDetailScreen.tsx
+│   └── BookingHistoryScreen.tsx
+├── profile/
+│   ├── ProfileScreen.tsx
+│   ├── EditProfileScreen.tsx
+│   ├── MyRestaurantsScreen.tsx
+│   ├── BusinessAnalyticsScreen.tsx
+│   ├── FavoritesScreen.tsx
+│   └── BookmarksScreen.tsx
+├── settings/
+│   ├── SettingsScreen.tsx
+│   ├── AccountSettingsScreen.tsx
+│   ├── NotificationSettingsScreen.tsx
+│   ├── PaymentMethodsScreen.tsx
+│   ├── AddPaymentMethodScreen.tsx
+│   └── LanguageScreen.tsx
+├── subscription/
+│   ├── PremierPlanScreen.tsx
+│   ├── SubscriptionScreen.tsx
+│   └── SubscriptionSuccessScreen.tsx
+├── partner/
+│   ├── BecomePartnerScreen.tsx
+│   ├── RegisterRestaurantScreen.tsx
+│   └── PartnerSuccessScreen.tsx
+├── support/
+│   ├── FAQScreen.tsx
+│   ├── ContactUsScreen.tsx
+│   ├── TermsScreen.tsx
+│   └── PrivacyPolicyScreen.tsx
+├── notifications/
+│   └── NotificationsScreen.tsx
+└── stories/
+    └── StoriesScreen.tsx
+```
+
+---
+
+### 4. `/src/navigation/`
+Navigation configuration
+```
+navigation/
+├── RootNavigator.tsx
+├── AuthNavigator.tsx
+├── AppNavigator.tsx
+├── TabNavigator.tsx
+├── types.ts
+└── linking.ts
+```
+
+---
+
+### 5. `/src/services/`
+API and external service integrations
+```
+services/
+├── supabase/
+│   ├── supabaseClient.ts
+│   ├── auth.service.ts
+│   ├── user.service.ts
+│   ├── restaurant.service.ts
+│   ├── booking.service.ts
+│   ├── review.service.ts
+│   ├── category.service.ts
+│   ├── favorite.service.ts
+│   ├── bookmark.service.ts
+│   ├── notification.service.ts
+│   ├── subscription.service.ts
+│   ├── payment.service.ts
+│   ├── story.service.ts
+│   ├── analytics.service.ts
+│   └── storage.service.ts
+├── api/
+│   ├── apiClient.ts
+│   └── endpoints.ts
+├── payment/
+│   ├── stripe.service.ts
+│   └── paypal.service.ts
+├── location/
+│   ├── geolocation.service.ts
+│   └── maps.service.ts
+└── push-notifications/
+    └── pushNotification.service.ts
+```
+
+---
+
+### 6. `/src/hooks/`
+Custom React hooks
+```
+hooks/
+├── useAuth.ts
+├── useUser.ts
+├── useRestaurants.ts
+├── useRestaurant.ts
+├── useBookings.ts
+├── useReviews.ts
+├── useFavorites.ts
+├── useBookmarks.ts
+├── useNotifications.ts
+├── useCategories.ts
+├── useSearch.ts
+├── useLocation.ts
+├── useTheme.ts
+├── useDebounce.ts
+├── useInfiniteScroll.ts
+└── useForm.ts
+```
+
+---
+
+### 7. `/src/utils/`
+Utility functions and helpers
+```
+utils/
+├── validation.ts
+├── formatting.ts
+├── date.utils.ts
+├── string.utils.ts
+├── image.utils.ts
+├── storage.utils.ts
+├── permissions.utils.ts
+├── error.utils.ts
+└── analytics.utils.ts
+```
+
+---
+
+### 8. `/src/constants/`
+App constants and configuration values
+```
+constants/
+├── colors.ts
+├── spacing.ts
+├── typography.ts
+├── sizes.ts
+├── routes.ts
+├── api.constants.ts
+├── regex.ts
+└── config.ts
+```
+
+---
+
+### 9. `/src/types/`
+TypeScript type definitions
+```
+types/
+├── index.ts
+├── auth.types.ts
+├── user.types.ts
+├── restaurant.types.ts
+├── booking.types.ts
+├── review.types.ts
+├── category.types.ts
+├── notification.types.ts
+├── payment.types.ts
+├── subscription.types.ts
+├── story.types.ts
+├── navigation.types.ts
+└── api.types.ts
+```
+
+---
+
+### 10. `/src/contexts/`
+React context providers
+```
+contexts/
+├── AuthContext.tsx
+├── UserContext.tsx
+├── ThemeContext.tsx
+├── LanguageContext.tsx
+└── NotificationContext.tsx
+```
+
+---
+
+### 11. `/src/config/`
+Configuration files
+```
+config/
+├── supabase.config.ts
+├── stripe.config.ts
+├── firebase.config.ts
+├── maps.config.ts
+└── env.config.ts
+```
+
+---
+
+### 12. `/supabase/`
+Supabase-specific files
+```
+supabase/
+├── migrations/
+│   └── 20250921000000_initial_schema.sql
+├── functions/
+│   ├── send-notification/
+│   │   └── index.ts
+│   └── process-booking/
+│       └── index.ts
+├── storage/
+│   ├── policies.sql
+│   └── buckets.sql
+└── seed.sql
+```
+
+---
+
+### 13. `/tests/`
+Test files
+```
+tests/
+├── unit/
+│   ├── components/
+│   ├── services/
+│   ├── hooks/
+│   └── utils/
+├── integration/
+│   ├── auth.test.ts
+│   ├── booking.test.ts
+│   └── restaurant.test.ts
+└── e2e/
+    ├── auth.e2e.ts
+    └── booking.e2e.ts
+```
+
+---
+
+## Key Files to Create
+
+### `/src/types/index.ts`
+```typescript
+// Main type definitions matching database schema
+export interface User {
+  id: string;
+  first_name: string | null;
+  last_name: string | null;
+  phone: string | null;
+  profile_image: string | null;
+  bio: string | null;
+  user_type: 'customer' | 'restaurant_owner' | 'admin';
+  is_verified: boolean;
+  language: string;
+  dark_theme: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Restaurant {
+  id: string;
+  owner_id: string;
+  name: string;
+  description: string | null;
+  address: string;
+  city: string;
+  country: string;
+  latitude: number | null;
+  longitude: number | null;
+  phone: string | null;
+  email: string | null;
+  website: string | null;
+  cuisine_type: string | null;
+  price_range: '$' | '$$' | '$$$' | '$$$$' | null;
+  average_rating: number;
+  total_reviews: number;
+  is_verified: boolean;
+  is_active: boolean;
+  business_hours: Record | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Booking {
+  id: string;
+  user_id: string;
+  restaurant_id: string;
+  booking_date: string;
+  booking_time: string;
+  party_size: number;
+  status: 'pending' | 'confirmed' | 'approved' | 'cancelled' | 'completed';
+  special_requests: string | null;
+  confirmation_code: string | null;
+  cancellation_reason: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Review {
+  id: string;
+  user_id: string;
+  restaurant_id: string;
+  booking_id: string | null;
+  rating: number;
+  title: string | null;
+  comment: string | null;
+  response: string | null;
+  response_date: string | null;
+  is_verified: boolean;
+  helpful_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+// Add more types as needed
+```
+
+---
+
+### `/src/config/supabase.config.ts`
+```typescript
+export const supabaseConfig = {
+  url: process.env.SUPABASE_URL || '',
+  anonKey: process.env.SUPABASE_ANON_KEY || '',
+  serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+};
+```
+
+---
+
+### `/.env.example`
+```env
+# Supabase
+SUPABASE_URL=your_supabase_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+
+# Stripe
+STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+STRIPE_SECRET_KEY=your_stripe_secret_key
+
+# Google Maps
+GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+
+# Firebase (Push Notifications)
+FIREBASE_API_KEY=your_firebase_api_key
+FIREBASE_PROJECT_ID=your_firebase_project_id
+
+# App Configuration
+APP_ENV=development
+API_BASE_URL=https://api.jaw-app.com
+```
+
+---
+
+## Setup Instructions
+
+1. **Clone and Install**
+   ```bash
+   git clone <repository-url>
+   cd jaw-restaurant-app
+   npm install
+   ```
+
+2. **Environment Setup**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your credentials
+   ```
+
+3. **Database Setup**
+   ```bash
+   # Run the SQL schema in Supabase dashboard
+   # Or use Supabase CLI
+   supabase db push
+   ```
+
+4. **Run Development Server**
+   ```bash
+   npm start
+   # or
+   expo start
+   ```
+
+---
+
+## Tech Stack Recommendations
+
+- **Framework**: React Native (Expo)
+- **Language**: TypeScript
+- **Backend**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **Storage**: Supabase Storage
+- **Payments**: Stripe
+- **Maps**: Google Maps / Mapbox
+- **Push Notifications**: Firebase Cloud Messaging
+- **State Management**: React Context + React Query
+- **Navigation**: React Navigation
+- **UI Components**: React Native Paper / Native Base
+- **Forms**: React Hook Form
+- **Testing**: Jest + React Native Testing Library

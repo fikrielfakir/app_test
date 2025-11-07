@@ -1,108 +1,347 @@
-# Overview
+# JAW Restaurant App
 
-JAW Restaurant is a React Native mobile application built with Expo that connects diners with restaurant owners. The app provides a dual-sided platform where users can discover and book restaurants, while restaurant owners can manage their establishments and bookings. The application supports both light and dark themes, multiple languages, and includes features like user authentication, restaurant search and filtering, booking management, and push notifications.
+## Project Overview
+JAW is a comprehensive restaurant discovery and booking application built with React Native (Expo) and Supabase. The app allows users to discover restaurants, make bookings, write reviews, and manage their dining experiences.
 
-# User Preferences
+### Tech Stack
+- **Framework**: React Native with Expo SDK 54
+- **Language**: TypeScript
+- **Backend**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **Storage**: Supabase Storage
+- **State Management**: React Context + Zustand
+- **Navigation**: React Navigation
+- **UI Framework**: Tamagui + NativeWind
+- **Icons**: Lucide React Native
 
-Preferred communication style: Simple, everyday language.
+## Recent Changes
+- **November 7, 2025**: Complete project structure reorganization
+  - Implemented comprehensive folder structure with proper separation of concerns
+  - Created all type definitions for User, Restaurant, Booking, Review, etc.
+  - Set up service layer with Supabase integration
+  - Implemented context providers for Auth, User, Theme, Language, and Notifications
+  - Created utility functions and constants for the entire app
+  - Added configuration files for Supabase, Stripe, Firebase, and Maps
 
-# System Architecture
+## Project Architecture
 
-## Frontend Architecture
-The application follows a modular React Native architecture using Expo as the development platform. The codebase is organized with TypeScript for type safety and uses a feature-based folder structure with shared components.
+### Directory Structure
+```
+src/
+├── app/                    # Legacy Expo Router structure (to be migrated)
+├── assets/                 # Static resources (images, fonts, animations)
+├── components/             # Reusable UI components
+│   ├── common/            # Common components (Button, Input, Card, etc.)
+│   ├── forms/             # Form components
+│   ├── restaurant/        # Restaurant-specific components
+│   ├── booking/           # Booking components
+│   ├── review/            # Review components
+│   ├── story/             # Story components
+│   ├── navigation/        # Navigation components
+│   └── layout/            # Layout components
+├── config/                # Configuration files
+│   ├── supabase.config.ts
+│   ├── stripe.config.ts
+│   ├── firebase.config.ts
+│   ├── maps.config.ts
+│   └── env.config.ts
+├── constants/             # App constants
+│   ├── colors.ts
+│   ├── spacing.ts
+│   ├── typography.ts
+│   ├── sizes.ts
+│   ├── routes.ts
+│   ├── api.constants.ts
+│   ├── regex.ts
+│   └── config.ts
+├── contexts/              # React Context providers
+│   ├── AuthContext.tsx
+│   ├── UserContext.tsx
+│   ├── ThemeContext.tsx
+│   ├── LanguageContext.tsx
+│   └── NotificationContext.tsx
+├── features/              # Feature modules
+├── hooks/                 # Custom React hooks
+├── lib/                   # Existing library integrations
+├── screens/               # App screens (organized by feature)
+│   ├── auth/
+│   ├── home/
+│   ├── restaurant/
+│   ├── booking/
+│   ├── profile/
+│   ├── settings/
+│   ├── subscription/
+│   ├── partner/
+│   ├── support/
+│   ├── notifications/
+│   └── stories/
+├── services/              # API and service integrations
+│   ├── supabase/         # Supabase services
+│   │   ├── supabaseClient.ts
+│   │   ├── auth.service.ts
+│   │   ├── user.service.ts
+│   │   ├── restaurant.service.ts
+│   │   ├── booking.service.ts
+│   │   ├── review.service.ts
+│   │   ├── category.service.ts
+│   │   ├── favorite.service.ts
+│   │   ├── notification.service.ts
+│   │   └── storage.service.ts
+│   ├── api/
+│   ├── payment/
+│   ├── location/
+│   └── push-notifications/
+├── store/                 # Zustand stores
+├── theme/                 # Theme configuration
+├── types/                 # TypeScript type definitions
+│   ├── index.ts          # Main types (User, Restaurant, Booking, Review, etc.)
+│   ├── auth.types.ts
+│   ├── user.types.ts
+│   ├── restaurant.types.ts
+│   ├── booking.types.ts
+│   ├── review.types.ts
+│   ├── category.types.ts
+│   ├── notification.types.ts
+│   ├── payment.types.ts
+│   ├── subscription.types.ts
+│   ├── story.types.ts
+│   ├── navigation.types.ts
+│   └── api.types.ts
+└── utils/                 # Utility functions
+    ├── validation.ts
+    ├── formatting.ts
+    ├── date.utils.ts
+    ├── string.utils.ts
+    ├── image.utils.ts
+    ├── storage.utils.ts
+    ├── permissions.utils.ts
+    ├── error.utils.ts
+    └── analytics.utils.ts
+```
 
-**Navigation System**: Implements React Navigation with separate navigation stacks for authenticated users (UserNavigator for diners, OwnerNavigator for restaurant owners) and unauthenticated users (AuthNavigator). The RootNavigator manages the overall navigation flow based on authentication state and user type.
+## Key Features
 
-**State Management**: Uses Zustand for lightweight state management with separate stores for authentication (authStore), UI state (uiStore), and user-specific data. This provides a simple and performant alternative to Redux while maintaining type safety.
+### 1. Authentication
+- User registration and login
+- Email verification
+- Password reset
+- Social authentication (planned)
+- User types: Customer, Restaurant Owner, Admin
 
-**Component Architecture**: Follows a component-driven approach with reusable UI components (Button, Card, Avatar, Loader, Input) that support theming and consistent styling across the application.
+### 2. Restaurant Discovery
+- Browse restaurants by category
+- Search with filters (cuisine, price range, location, rating)
+- Nearby restaurants with geolocation
+- Restaurant details with gallery, menu, reviews
+- Favorites and bookmarks
 
-**Theme System**: Implements a custom theming solution with light and dark mode support, managed through the useTheme hook and stored in the UI store for persistence across app sessions.
+### 3. Booking System
+- Create, view, and manage bookings
+- Real-time booking status updates
+- Booking confirmation codes
+- Cancellation with reasons
+- Booking history
 
-## Backend Architecture
-**Authentication Service**: Integrates with Supabase for user authentication, supporting email/password login with automatic session management and token refresh.
+### 4. Reviews & Ratings
+- Write and submit reviews
+- Upload review images
+- Restaurant owner responses
+- Rating aggregation
+- Helpful votes
 
-**Database Design**: Uses Supabase PostgreSQL database with a profiles table structure that extends the default auth.users table to store additional user information including user type (diner/owner), profile details, and preferences.
+### 5. Stories
+- Instagram-style stories for restaurants
+- View and create stories
+- Story expiration
+- View counts
 
-**API Layer**: Implements a service-oriented architecture with Supabase client for database operations, including CRUD operations for users, restaurants, and bookings.
+### 6. Subscription (Premier Plan)
+- Free and Premier tiers
+- Subscription management
+- Payment processing with Stripe
+- Auto-renewal
 
-**File Storage**: Leverages Supabase Storage for handling image uploads (profile pictures, restaurant images) with public URL generation and file management capabilities.
+### 7. Multi-language Support
+- English, Spanish, French, German, Arabic
+- RTL support for Arabic
+- Language persistence
 
-## Data Models
-The application defines clear TypeScript interfaces for core entities:
-- **User**: Supports both diner and owner types with profile information
-- **Restaurant**: Complete restaurant data including business hours, location, amenities, and ratings
-- **Booking**: Reservation system with status tracking and guest management
-- **BusinessHours**: Flexible scheduling system for restaurant operating hours
+### 8. Dark Mode
+- System-wide dark mode
+- Theme toggle
+- Custom color schemes
 
-## Security & Authentication
-Implements row-level security through Supabase with user type-based access control. Authentication state is managed globally and persisted using AsyncStorage for offline capability.
+### 9. Push Notifications
+- Booking reminders
+- Review notifications
+- Promotional notifications
+- Firebase Cloud Messaging integration
 
-# External Dependencies
+## Environment Variables
 
-## Core Framework
-- **Expo SDK 54**: Development platform and build system
-- **React Native**: Mobile app framework
-- **React Navigation**: Navigation library with stack, tab, and drawer navigators
+Create a `.env` file based on `.env.example`:
 
-## Backend Services
-- **Supabase**: Backend-as-a-Service providing authentication, PostgreSQL database, and file storage
-- **Supabase JavaScript Client**: Official client library for API interactions
+```env
+# Supabase
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
-## State Management
-- **Zustand**: Lightweight state management library
-- **AsyncStorage**: Local storage for authentication persistence
+# Stripe
+EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_key
 
-## UI Framework & Styling
-- **NativeWind v4**: Tailwind CSS for React Native - modern utility-first styling approach
-- **Tailwind CSS v3**: CSS framework powering NativeWind
-- **Gluestack UI**: Component library for consistent design system
-- **Expo Vector Icons**: Icon library
-- **React Native SVG**: Vector graphics support
-- **Expo Linear Gradient**: Gradient styling support
+# Google Maps
+EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_key
 
-## Device Features
-- **Expo Image Picker**: Camera and photo library access
-- **Expo Notifications**: Push notification system
-- **React Native Gesture Handler**: Touch gesture handling
-- **React Native Reanimated**: Advanced animations
+# Firebase
+EXPO_PUBLIC_FIREBASE_API_KEY=your_firebase_key
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+```
 
-## Development Tools
-- **TypeScript**: Type safety and developer experience
-- **Metro**: JavaScript bundler configured for Replit environment
-- **React Native Screens**: Native screen optimization
+## Development Setup
 
-## Environment Configuration
-The application requires Supabase environment variables (EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY) for backend connectivity, with graceful fallbacks for development environments.
+### Prerequisites
+- Node.js 20.x
+- npm or yarn
+- Expo CLI
+- Supabase account
+- Stripe account (for payments)
+- Google Maps API key (for maps)
+- Firebase account (for push notifications)
 
-# Recent Changes
+### Installation
+```bash
+npm install --legacy-peer-deps
+```
 
-## October 1, 2025 - NativeWind Migration (Modern Styling)
-- **Modernized styling approach** from StyleSheet to NativeWind (Tailwind CSS for React Native)
-- Successfully migrated OnboardingScreen to use className utility syntax
-- Installed and configured NativeWind v4 with Tailwind CSS v3
-- Updated Babel and Metro configurations for NativeWind support
-- Added TypeScript types for className IntelliSense
-- Created global.css with Tailwind directives
-- **Visual design preserved exactly** - no regressions or UI changes
-- Code is now cleaner and more maintainable with Tailwind utilities
-- Gradient colors maintained: dark purple (#453063 at 86% opacity) to black (#000000)
-- Architecture review: PASS - Migration well-executed with improved code quality
+### Running the App
+```bash
+npm run web      # Web development
+npm start        # All platforms
+npm run android  # Android
+npm run ios      # iOS
+```
 
-## October 1, 2025 - Fresh GitHub Clone Import
-- Successfully imported JAW Restaurant app from fresh GitHub clone to Replit environment
-- Installed all npm dependencies using --legacy-peer-deps flag (required for Tamagui and React Native compatibility)
-- Configured Metro bundler for Replit proxy environment:
-  - Removed invalid server.host configuration from metro.config.js
-  - Added EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0 environment variable to package.json web script
-  - Configured to bind to port 5000 as required by Replit
-- Set up Expo Web Server workflow successfully running on port 5000
-- Configured deployment for autoscale target with production optimization flags (--no-dev --minify)
-- Verified application is fully functional and accessible via Replit webview
-- Application displays onboarding screens correctly with JAW branding
-- Note: Supabase environment variables (EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY) need to be configured in Replit secrets for full backend functionality
+### Port Configuration
+- Web server runs on port 5000 (configured for Replit webview)
+- Metro bundler on default Expo ports
 
-## Previous Onboarding Implementation
-- Implemented complete 4-screen onboarding flow with React Native best practices
-- Features dark purple to black gradient background with dining scene illustrations
-- Uses useWindowDimensions for responsive sizing and modern React Native patterns
+## Database Schema
+
+### Main Tables
+- `users` - User profiles and authentication data
+- `restaurants` - Restaurant information
+- `bookings` - Restaurant bookings
+- `reviews` - User reviews
+- `categories` - Restaurant categories
+- `favorites` - User favorite restaurants
+- `bookmarks` - User bookmarked restaurants
+- `notifications` - User notifications
+- `subscriptions` - User subscription data
+- `payments` - Payment transactions
+- `stories` - Restaurant stories
+- `restaurant_images` - Restaurant image gallery
+- `menu_items` - Restaurant menu items
+
+## Service Layer
+
+### Supabase Services
+All Supabase interactions are centralized in the `src/services/supabase/` directory:
+
+- **auth.service.ts**: Authentication operations
+- **user.service.ts**: User profile management
+- **restaurant.service.ts**: Restaurant CRUD operations
+- **booking.service.ts**: Booking management
+- **review.service.ts**: Review operations
+- **category.service.ts**: Category fetching
+- **favorite.service.ts**: Favorite management
+- **notification.service.ts**: Notification handling
+- **storage.service.ts**: File upload and storage
+
+### Context Providers
+Global state management using React Context:
+
+- **AuthContext**: Authentication state and methods
+- **UserContext**: User profile and updates
+- **ThemeContext**: Theme toggle and colors
+- **LanguageContext**: Multi-language support
+- **NotificationContext**: Notifications and unread counts
+
+## Utilities
+
+### Validation
+- Email, phone, password validation
+- Rating and party size validation
+- Required field validation
+
+### Formatting
+- Currency formatting
+- Phone number formatting
+- Distance formatting
+- Text truncation
+
+### Date Utilities
+- Date and time formatting
+- Relative time (e.g., "2h ago")
+- Future date checking
+- Date arithmetic
+
+### String Utilities
+- Slugification
+- Random string generation
+- Confirmation code generation
+- Email masking
+
+### Image Utilities
+- Image URL generation
+- Thumbnail generation
+- Image type and size validation
+- Placeholder images
+
+## User Preferences
+- Dark mode: User prefers system default
+- Language: English (default)
+- Coding style: TypeScript with strong typing
+- Component structure: Functional components with hooks
+- File organization: Feature-based folder structure
+
+## Next Steps
+1. Migrate existing screens to new `/screens` structure
+2. Update navigation to use new structure
+3. Implement remaining service files (payment, location, push notifications)
+4. Create UI components in `/components` structure
+5. Set up Supabase database schema
+6. Configure Stripe payment integration
+7. Set up Firebase for push notifications
+8. Add comprehensive testing
+
+## Important Notes
+
+### Type Vocabulary
+**Current Implementation**:
+- Legacy code uses `'diner' | 'owner'` for user types
+- New type system in `/src/types/` uses `'customer' | 'restaurant_owner' | 'admin'`
+- Both systems coexist during migration period
+
+**Migration Path** (Future):
+1. Gradually migrate stores and components to new type vocabulary
+2. Update Supabase schema to use new types
+3. Remove legacy type definitions from `src/types/models.ts`
+4. Consolidate on single source of truth in `src/types/index.ts`
+
+**Current Alignment**:
+- `RootNavigator` uses legacy `'diner'` type
+- `WelcomeScreen` uses legacy `'diner'` type
+- Auth stores use legacy `'diner' | 'owner'`
+- New services ready for `'customer' | 'restaurant_owner' | 'admin'` migration
+
+### Technical Notes
+- Using `--legacy-peer-deps` for npm install due to Tamagui peer dependency conflicts
+- Web server binds to 0.0.0.0:5000 for Replit compatibility
+- All environment variables use `EXPO_PUBLIC_` prefix for client-side access
+- Project uses Expo Router for navigation (to be fully integrated)
+- New folder structure coexists with legacy `/src/app/` structure
+
+## Contact & Support
+- Support Email: support@jaw-app.com
+- Documentation: In development
+- Issue Tracker: GitHub (to be set up)

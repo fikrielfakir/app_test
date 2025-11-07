@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, SafeAreaView, Image, StyleSheet } from 'r
 import { LinearGradient } from 'expo-linear-gradient';
 
 interface WelcomeScreenProps {
-  onSelectRole: (role: 'user' | 'owner') => void;
+  onSelectRole: (role: 'diner' | 'owner') => void;
 }
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectRole }) => {
@@ -36,10 +36,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectRole }) =>
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => onSelectRole('user')}
+            onPress={() => onSelectRole('diner')}
             style={[styles.button, styles.secondaryButton]}
           >
-            <Text style={[styles.buttonText, styles.secondaryText]}>I'm a user</Text>
+            <Text style={[styles.buttonText, styles.secondaryText]}>I'm a Diner</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>

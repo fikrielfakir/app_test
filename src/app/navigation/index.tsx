@@ -5,7 +5,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useUIStore } from '@/store/uiStore';
 import { WelcomeScreen } from '@/features/auth/screens/WelcomeScreen';
 import { OnboardingScreen } from '@/features/onboarding/screens/OnboardingScreen';
-import { AuthNavigator } from './AuthNavigator';
+import { LoginScreen } from './AuthNavigator';
 import { UserNavigator } from './UserNavigator';
 import { OwnerNavigator } from './OwnerNavigator';
 
@@ -56,7 +56,9 @@ export const RootNavigator = () => {
   if (!isAuthenticated && selectedRole) {
     return (
       <NavigationContainer>
-        <AuthNavigator userType={selectedRole} onBackToWelcome={handleBackToWelcome} />
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Login" component={LoginScreen} />
+        </Stack.Navigator>
       </NavigationContainer>
     );
   }
